@@ -38,6 +38,165 @@
       overflow-x: hidden;
     }
 
+    /* --- Act 0: Frosted Glass Passcode Lock Screen --- */
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 400;
+      background: linear-gradient(rgba(5, 10, 18, 0.72), rgba(7, 14, 24, 0.85)), url('1.jpg') center bottom / cover no-repeat;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: rgba(11, 20, 30, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      max-width: 360px;
+      width: 100%;
+      border-radius: 26px;
+      padding: 28px 22px 24px;
+      text-align: center;
+      border: 2.5px solid rgba(52, 211, 153, 0.55);
+      box-shadow:
+        0 0 18px rgba(52, 211, 153, 0.45),
+        0 0 45px rgba(52, 211, 153, 0.3),
+        0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .lock-icon {
+      font-size: 2.4rem;
+      margin-bottom: 6px;
+      display: inline-block;
+      filter: drop-shadow(0 0 12px rgba(253, 230, 138, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    .lock-title {
+      font-size: 2.6rem;
+      font-weight: normal;
+      color: #ffffff;
+      margin-bottom: 6px;
+      text-shadow:
+        0 0 10px rgba(52, 211, 153, 0.7),
+        0 0 20px rgba(52, 211, 153, 0.3);
+    }
+
+    .lock-subtitle {
+      font-family: sans-serif;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      letter-spacing: 0.3px;
+    }
+
+    /* 4-Digit PIN Boxes */
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .pin-box {
+      width: 46px;
+      height: 52px;
+      border-radius: 14px;
+      background: rgba(15, 28, 42, 0.85);
+      border: 1.8px solid rgba(52, 211, 153, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: sans-serif;
+      font-size: 1.6rem;
+      color: #fde68a;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .pin-box.filled {
+      border-color: #34d399;
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.55), inset 0 0 8px rgba(52, 211, 153, 0.2);
+      transform: scale(1.05);
+    }
+
+    .pin-dots.error .pin-box {
+      border-color: #f43f5e;
+      box-shadow: 0 0 14px rgba(244, 63, 94, 0.65);
+    }
+
+    .pin-dots.error {
+      animation: pinShake 0.42s ease;
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .lock-feedback {
+      font-family: sans-serif;
+      font-size: 0.85rem;
+      min-height: 1.3em;
+      color: #fda4af;
+      margin-bottom: 14px;
+      font-weight: 600;
+    }
+
+    /* Tactile Numeric Keypad */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 64px);
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .key-btn {
+      width: 64px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(20, 36, 52, 0.78);
+      border: 1.5px solid rgba(52, 211, 153, 0.35);
+      color: #ffffff;
+      font-family: sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .key-btn:hover {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: rgba(52, 211, 153, 0.16);
+    }
+
+    .key-btn:active {
+      transform: scale(0.92);
+      background: rgba(52, 211, 153, 0.3);
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.6);
+    }
+
+    .key-btn.key-action {
+      font-size: 1.1rem;
+      color: #fde68a;
+      border-color: rgba(253, 230, 138, 0.35);
+    }
+
     /* --- Act 1: Full-Screen Stardust Scratch-Off Canvas --- */
     #scratchCanvas {
       position: fixed;
@@ -607,6 +766,39 @@
 </head>
 <body>
 
+  <!-- Act 0: Passcode Lock Screen -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon" id="lockIcon">🔒</div>
+      <h2 class="lock-title">Accesso Segreto 💜</h2>
+      <p class="lock-subtitle">Inserisci il codice per sbloccare la sorpresa</p>
+
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-box" id="pinBox0"></div>
+        <div class="pin-box" id="pinBox1"></div>
+        <div class="pin-box" id="pinBox2"></div>
+        <div class="pin-box" id="pinBox3"></div>
+      </div>
+
+      <p class="lock-feedback" id="lockFeedback"></p>
+
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="pressDigit('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressDigit('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressDigit('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressDigit('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressDigit('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressDigit('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressDigit('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressDigit('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressDigit('9')">9</button>
+        <button type="button" class="key-btn key-action" onclick="clearPin()" aria-label="Cancella tutto">C</button>
+        <button type="button" class="key-btn" onclick="pressDigit('0')">0</button>
+        <button type="button" class="key-btn key-action" onclick="deleteDigit()" aria-label="Indietro">⌫</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Act 1: Shimmering Emerald & Gold Stardust Scratch Layer -->
   <canvas id="scratchCanvas"></canvas>
 
@@ -707,11 +899,84 @@
 
   <script>
     /* ==========================================
-       EDIT YOUR MESSAGES HERE
+       EDIT YOUR PASSCODE & MESSAGES HERE
        ========================================== */
+    const SECRET_PIN = "2527";
+
     const fullMessage = "Buon compleanno amore mio! Spero che questo giorno ti porti tutta la felicità che meriti!";
 
     const loveDeclarationMessage = "Dal primo momento in cui sei entrato nella mia vita, hai trasformato ogni giorno ordinario in qualcosa di straordinario. Anche a distanza, sei il mio pensiero più bello, il mio sorriso più vero e il posto in cui mi sento davvero a casa. Grazie per essere esattamente come sei. Ti amo infinitamente! 💜";
+
+    /* ==========================================
+       0. PASSCODE LOCK SCREEN LOGIC
+       ========================================== */
+    let currentPin = "";
+    let isUnlocked = false;
+
+    function updatePinDisplay() {
+      for (let i = 0; i < 4; i++) {
+        const box = document.getElementById('pinBox' + i);
+        if (i < currentPin.length) {
+          box.textContent = "•";
+          box.classList.add('filled');
+        } else {
+          box.textContent = "";
+          box.classList.remove('filled');
+        }
+      }
+    }
+
+    function pressDigit(digit) {
+      if (isUnlocked || currentPin.length >= 4) return;
+      document.getElementById('lockFeedback').textContent = "";
+      document.getElementById('pinDots').classList.remove('error');
+
+      currentPin += digit;
+      updatePinDisplay();
+
+      if (currentPin.length === 4) {
+        if (currentPin === SECRET_PIN) {
+          isUnlocked = true;
+          document.getElementById('lockIcon').textContent = "🔓";
+          setTimeout(() => {
+            document.getElementById('lockScreen').classList.add('unlocked');
+          }, 260);
+        } else {
+          const dotsEl = document.getElementById('pinDots');
+          dotsEl.classList.add('error');
+          document.getElementById('lockFeedback').textContent = "Codice errato, riprova! 😜";
+          setTimeout(() => {
+            currentPin = "";
+            updatePinDisplay();
+            dotsEl.classList.remove('error');
+          }, 550);
+        }
+      }
+    }
+
+    function deleteDigit() {
+      if (isUnlocked || currentPin.length === 0) return;
+      currentPin = currentPin.slice(0, -1);
+      updatePinDisplay();
+    }
+
+    function clearPin() {
+      if (isUnlocked) return;
+      currentPin = "";
+      document.getElementById('lockFeedback').textContent = "";
+      document.getElementById('pinDots').classList.remove('error');
+      updatePinDisplay();
+    }
+
+    // Physical keyboard support if opened on a computer
+    document.addEventListener('keydown', e => {
+      if (isUnlocked) return;
+      if (e.key >= '0' && e.key <= '9') {
+        pressDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        deleteDigit();
+      }
+    });
 
     /* ==========================================
        1. STARDUST SCRATCH-OFF LAYER & SONG START
@@ -965,7 +1230,6 @@
       const textEl = document.getElementById('loveDeclarationText');
       modal.classList.add('active');
 
-      // If already read once, show full text immediately; otherwise type slowly (75ms/char)
       if (declarationCompleted) {
         textEl.textContent = loveDeclarationMessage;
         return;
