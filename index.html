@@ -101,7 +101,6 @@
       letter-spacing: 0.3px;
     }
 
-    /* 4-Digit PIN Boxes */
     .pin-dots {
       display: flex;
       justify-content: center;
@@ -155,7 +154,6 @@
       font-weight: 600;
     }
 
-    /* Tactile Numeric Keypad */
     .keypad {
       display: grid;
       grid-template-columns: repeat(3, 64px);
@@ -176,6 +174,7 @@
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
       transition: transform 0.12s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -358,7 +357,6 @@
       transform: scale(0.92);
     }
 
-    /* Wick */
     .candle::before {
       content: '';
       position: absolute;
@@ -371,7 +369,6 @@
       border-radius: 2px;
     }
 
-    /* Glowing Flame */
     .flame {
       position: absolute;
       top: -54px;
@@ -409,7 +406,6 @@
       animation: none;
     }
 
-    /* Rising Smoke Puff */
     .smoke {
       position: absolute;
       top: -46px;
@@ -429,7 +425,7 @@
       100% { opacity: 0; transform: translate(-50%, -48px) scale(1.5); }
     }
 
-    /* --- Custom Video Play Button Overlay (Appears after candles) --- */
+    /* --- Custom Video Play Button Overlay --- */
     .video-play-overlay {
       position: absolute;
       inset: 0;
@@ -515,7 +511,7 @@
       }
     }
 
-    /* --- Oversized Typewriter Message (Appears after video ends) --- */
+    /* --- Oversized Typewriter Message --- */
     .message {
       font-size: clamp(1.95rem, 6vw, 2.3rem);
       font-weight: normal;
@@ -645,7 +641,7 @@
     }
 
     .modal-content {
-      background: rgba(11, 20, 30, 0.93);
+      background: rgba(11, 20, 30, 0.94);
       border: 2px solid rgba(52, 211, 153, 0.6);
       border-radius: 22px;
       padding: 28px;
@@ -672,6 +668,7 @@
       color: #94a3b8;
       cursor: pointer;
       line-height: 1;
+      z-index: 10;
     }
 
     .modal-title {
@@ -697,7 +694,7 @@
       font-size: 1.25rem;
     }
 
-    /* --- Title Heart Love Declaration Modal (Glowing Shimmer Text) --- */
+    /* --- Title Heart Love Declaration Modal --- */
     .declaration-modal-content {
       max-width: 400px;
       padding: 32px 24px 28px;
@@ -739,7 +736,289 @@
       }
     }
 
-    /* --- Media Modals (Photo & Cats Video) --- */
+    /* --- Left Heart Modal: Fake Blurred Photo -> Error 403 -> Flying Hearts & Voucher --- */
+    .spicy-modal-content {
+      max-width: 410px;
+      padding: 26px 18px 22px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .blurred-teaser-box {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1.5px solid rgba(192, 132, 252, 0.65);
+      box-shadow: 0 0 22px rgba(192, 132, 252, 0.35), 0 8px 24px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .blurred-teaser-box:hover,
+    .blurred-teaser-box:active {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(244, 63, 94, 0.55), 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .fake-blurred-art {
+      position: absolute;
+      inset: -20px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(251, 146, 60, 0.85) 0%, transparent 32%),
+        radial-gradient(ellipse at 50% 68%, rgba(244, 63, 94, 0.8) 0%, transparent 44%),
+        radial-gradient(circle at 30% 50%, rgba(192, 132, 252, 0.7) 0%, transparent 45%),
+        linear-gradient(135deg, #1e1b4b 0%, #4c0519 50%, #0f172a 100%);
+      filter: blur(22px);
+      transform: scale(1.15);
+      z-index: 1;
+    }
+
+    .teaser-overlay-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(11, 20, 30, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+
+    .teaser-emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .teaser-text {
+      font-family: sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+    }
+
+    /* Pop-up Highlighted Error 403 Alert */
+    .error-403-card {
+      display: none;
+      background: linear-gradient(145deg, rgba(69, 10, 26, 0.92), rgba(24, 14, 38, 0.95));
+      border: 2px solid #fb7185;
+      border-radius: 18px;
+      padding: 16px 14px;
+      box-shadow:
+        0 0 22px rgba(244, 63, 94, 0.65),
+        0 0 42px rgba(251, 191, 36, 0.3),
+        inset 0 0 18px rgba(244, 63, 94, 0.25);
+      animation: errorPopIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .error-403-card.show {
+      display: block;
+    }
+
+    @keyframes errorPopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.78);
+      }
+      60% {
+        transform: scale(1.04);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .error-badge {
+      display: inline-block;
+      font-family: monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #090d16;
+      background: linear-gradient(90deg, #fda4af, #fde047);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 0 14px rgba(253, 224, 71, 0.65);
+    }
+
+    .error-headline {
+      font-family: sans-serif;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 6px;
+      text-shadow: 0 0 12px rgba(251, 113, 133, 0.8);
+    }
+
+    .error-subtext {
+      font-family: sans-serif;
+      font-size: 0.88rem;
+      color: #fde68a;
+      line-height: 1.4;
+      font-weight: 600;
+    }
+
+    /* Reward Section: Flying Hearts Arena & Redeemable Voucher */
+    .reward-section {
+      display: none;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(52, 211, 153, 0.35);
+      animation: fadeSlideUp 0.6s ease forwards;
+    }
+
+    .reward-section.show {
+      display: block;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reward-intro {
+      font-family: sans-serif;
+      font-size: 0.88rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    /* Flight Arena where the 6 hearts bounce around */
+    .hearts-flight-arena {
+      position: relative;
+      width: 100%;
+      height: 215px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(20, 38, 56, 0.72), rgba(8, 15, 26, 0.88));
+      border: 1.5px dashed rgba(192, 132, 252, 0.42);
+      box-shadow: inset 0 0 22px rgba(52, 211, 153, 0.14);
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    .flying-heart-btn {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: rgba(20, 35, 52, 0.88);
+      border: 1.5px solid rgba(192, 132, 252, 0.6);
+      font-size: 1.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      box-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      will-change: transform;
+    }
+
+    .flying-heart-btn:active {
+      background: rgba(52, 211, 153, 0.35);
+    }
+
+    .flying-heart-btn.opened {
+      background: rgba(52, 211, 153, 0.22);
+      border-color: rgba(52, 211, 153, 0.85);
+      box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
+    }
+
+    .flying-heart-btn.voucher-opened {
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.35), rgba(52, 211, 153, 0.28));
+      border-color: #fde047;
+      box-shadow: 0 0 18px rgba(253, 224, 71, 0.75);
+    }
+
+    /* Revealed Reason / Voucher Display Box */
+    .reward-display-box {
+      min-height: 82px;
+      background: rgba(15, 28, 42, 0.88);
+      border: 1.5px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+
+    .reward-display-box.voucher-mode {
+      background: linear-gradient(145deg, rgba(20, 38, 48, 0.96), rgba(42, 28, 16, 0.92));
+      border: 2px solid #fde047;
+      box-shadow: 0 0 22px rgba(253, 224, 71, 0.45);
+    }
+
+    .reward-reason-text {
+      font-family: sans-serif;
+      font-size: 0.94rem;
+      color: #f1f5f9;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+
+    .reward-display-box.voucher-mode .reward-reason-text {
+      color: #fef08a;
+      font-weight: 700;
+    }
+
+    .redeem-btn {
+      margin-top: 10px;
+      background: linear-gradient(90deg, #34d399, #fbbf24);
+      color: #07111a;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.6);
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .redeem-btn:hover,
+    .redeem-btn:active {
+      transform: scale(1.05);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.85);
+    }
+
+    .redeemed-stamp {
+      margin-top: 8px;
+      font-family: sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #34d399;
+      text-shadow: 0 0 10px rgba(52, 211, 153, 0.6);
+    }
+
+    /* --- Cats Video Modal --- */
     .media-modal-content {
       max-width: 390px;
       padding: 24px 20px 20px;
@@ -845,7 +1124,7 @@
 
     <!-- Twin Clickable Beating Hearts (Fade in after main typewriter finishes) -->
     <div class="card-hearts-row" id="cardHeartsRow">
-      <button type="button" class="card-heart-btn" onclick="togglePhotoModal()" aria-label="Sorpresa 1" title="Tocca il cuore">💜</button>
+      <button type="button" class="card-heart-btn" onclick="openSpicyErrorModal()" aria-label="Sorpresa 1" title="Tocca il cuore">💜</button>
       <button type="button" class="card-heart-btn delayed-beat" onclick="toggleCatsVideoModal()" aria-label="Sorpresa 2" title="Tocca il cuore">💜</button>
     </div>
   </div>
@@ -867,17 +1146,49 @@
     </div>
   </div>
 
-  <!-- 2. Main Card Heart 1 Modal: Your Photo (Upload as me.jpg) -->
-  <div id="photoModal" class="modal-overlay" onclick="togglePhotoModal()">
-    <div class="modal-content media-modal-content" onclick="event.stopPropagation()">
-      <span class="modal-close" onclick="togglePhotoModal()">&times;</span>
-      <h2 class="modal-title">Solo per te 🔥💜</h2>
-      <img src="me.jpg" alt="Solo per te" class="modal-media-item" />
-      <p class="media-caption">Un piccolo regalo solo per i tuoi occhi ✨</p>
+  <!-- 2. Main Card Heart 1 Modal: Blurred Teaser -> Error 403 -> Flying Hearts & Voucher -->
+  <div id="spicyErrorModal" class="modal-overlay" onclick="closeSpicyErrorModal()">
+    <div class="modal-content spicy-modal-content" onclick="event.stopPropagation()">
+      <span class="modal-close" onclick="closeSpicyErrorModal()">&times;</span>
+      <h2 class="modal-title">Solo per i tuoi occhi 🔥</h2>
+
+      <!-- Step A: Fake Blurred Teaser -->
+      <div class="blurred-teaser-box" id="blurredTeaserBox" onclick="triggerSpicyError()">
+        <div class="fake-blurred-art"></div>
+        <div class="teaser-overlay-content">
+          <span class="teaser-emoji">🔥👀</span>
+          <p class="teaser-text">Una foto sexy solo per i tuoi occhi...<br>Tocca per sbloccare</p>
+        </div>
+      </div>
+
+      <!-- Step B: Highlighted Error 403 Pop-Up -->
+      <div class="error-403-card" id="error403Card">
+        <div class="error-badge">⚠️ ERRORE 403 • ACCESSO NEGATO</div>
+        <p class="error-headline">Contenuto troppo piccante per internet! 🔥</p>
+        <p class="error-subtext">Questa foto è solo per i tuoi occhi... ma internet ha troppi occhi! 👀🙈</p>
+      </div>
+
+      <!-- Step C: Flying Hearts Arena + Hidden Massage Voucher -->
+      <div class="reward-section" id="rewardSection">
+        <p class="reward-intro">Per farmi perdonare, acchiappa i cuori che volano qui sotto! 💜</p>
+
+        <div class="hearts-flight-arena" id="heartsFlightArena">
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(0, this)">💜</button>
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(1, this)">💜</button>
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(2, this)">💜</button>
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(3, this)">💜</button>
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(4, this)">💜</button>
+          <button type="button" class="flying-heart-btn" onclick="revealHeartReward(5, this)">💜</button>
+        </div>
+
+        <div class="reward-display-box" id="rewardDisplayBox">
+          <p class="reward-reason-text" id="rewardReasonText">Tocca un cuore al volo per scoprire perché ti amo (c'è anche un buono speciale nascosto...) ✨</p>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 3. Main Card Heart 2 Modal: Cats Birthday Video (Upload as cats.mp4) -->
+  <!-- 3. Main Card Heart 2 Modal: Cats Birthday Video -->
   <div id="catsVideoModal" class="modal-overlay" onclick="closeCatsVideoModal()">
     <div class="modal-content media-modal-content" onclick="event.stopPropagation()">
       <span class="modal-close" onclick="closeCatsVideoModal()">&times;</span>
@@ -899,13 +1210,41 @@
 
   <script>
     /* ==========================================
-       EDIT YOUR PASSCODE & MESSAGES HERE
+       EDIT YOUR PASSCODE, MESSAGES & REWARDS HERE
        ========================================== */
     const SECRET_PIN = "2527";
 
     const fullMessage = "Buon compleanno amore mio! Spero che questo giorno ti porti tutta la felicità che meriti!";
 
     const loveDeclarationMessage = "Dal primo momento in cui sei entrato nella mia vita, hai trasformato ogni giorno ordinario in qualcosa di straordinario. Anche a distanza, sei il mio pensiero più bello, il mio sorriso più vero e il posto in cui mi sento davvero a casa. Grazie per essere esattamente come sei. Ti amo infinitamente! 💜";
+
+    // The 6 flying reward hearts (Index 4 is the hidden massage voucher!)
+    const heartRewards = [
+      {
+        text: "Perché riesci a farmi sorridere anche nei giorni più lunghi, pure a chilometri di distanza. 💜",
+        isVoucher: false
+      },
+      {
+        text: "Per il modo in cui mi guardi e mi fai sentire la persona più speciale del mondo. ✨",
+        isVoucher: false
+      },
+      {
+        text: "Perché con te anche il silenzio è perfetto, e ogni momento insieme diventa il mio preferito. 🥰",
+        isVoucher: false
+      },
+      {
+        text: "Per la tua dolcezza, la tua ironia e per come sai sempre capirmi al volo. 💫",
+        isVoucher: false
+      },
+      {
+        text: "🎟️ BUONO VIP SBLOCCATO: Vale per un massaggio privato e mooolto intimo... riscattabile esclusivamente dal vivo! 🔥💆‍♂️",
+        isVoucher: true
+      },
+      {
+        text: "Perché sei semplicemente tu, e non vorrei nessun altro al mio fianco. Ti amo! 💜",
+        isVoucher: false
+      }
+    ];
 
     /* ==========================================
        0. PASSCODE LOCK SCREEN LOGIC
@@ -968,7 +1307,6 @@
       updatePinDisplay();
     }
 
-    // Physical keyboard support if opened on a computer
     document.addEventListener('keydown', e => {
       if (isUnlocked) return;
       if (e.key >= '0' && e.key <= '9') {
@@ -1256,13 +1594,154 @@
     }
 
     /* ==========================================
-       5. TWIN CARD HEARTS & SECRET JOKE MODALS
+       5. LEFT HEART: ERROR 403 + FLYING HEARTS + VOUCHER
        ========================================== */
-    function togglePhotoModal() {
+    let voucherRedeemed = false;
+    let flyingHeartsData = [];
+    let flyingAnimFrame = null;
+    let heartsInitialized = false;
+
+    function openSpicyErrorModal() {
       startBackgroundAudio();
-      document.getElementById('photoModal').classList.toggle('active');
+      document.getElementById('spicyErrorModal').classList.add('active');
+
+      if (document.getElementById('rewardSection').classList.contains('show')) {
+        startFlyingHearts();
+      }
     }
 
+    function closeSpicyErrorModal() {
+      document.getElementById('spicyErrorModal').classList.remove('active');
+      if (flyingAnimFrame) {
+        cancelAnimationFrame(flyingAnimFrame);
+        flyingAnimFrame = null;
+      }
+    }
+
+    function triggerSpicyError() {
+      const teaser = document.getElementById('blurredTeaserBox');
+      const errorCard = document.getElementById('error403Card');
+      const rewardSec = document.getElementById('rewardSection');
+
+      teaser.style.display = 'none';
+      errorCard.classList.add('show');
+
+      setTimeout(() => {
+        rewardSec.classList.add('show');
+        startFlyingHearts();
+      }, 500);
+    }
+
+    function startFlyingHearts() {
+      const arena = document.getElementById('heartsFlightArena');
+      const buttons = arena.querySelectorAll('.flying-heart-btn');
+      const btnSize = 46;
+
+      if (!heartsInitialized) {
+        const arenaW = arena.clientWidth || 320;
+        const arenaH = arena.clientHeight || 215;
+
+        flyingHeartsData = Array.from(buttons).map((el, idx) => {
+          // Spread initial positions cleanly across 3 columns x 2 rows
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const x = Math.min(arenaW - btnSize - 6, Math.max(6, (col + 0.25) * (arenaW / 3)));
+          const y = Math.min(arenaH - btnSize - 6, Math.max(6, (row + 0.25) * (arenaH / 2)));
+
+          // Balanced speed: playful to catch on mobile without being frustrating
+          const baseSpeed = 1.15 + (idx % 3) * 0.22;
+          const angle = (idx * 1.1) + 0.45;
+
+          return {
+            el,
+            x,
+            y,
+            vx: Math.cos(angle) * baseSpeed,
+            vy: Math.sin(angle) * baseSpeed,
+            caught: false
+          };
+        });
+        heartsInitialized = true;
+      }
+
+      if (flyingAnimFrame) cancelAnimationFrame(flyingAnimFrame);
+
+      function animateHearts() {
+        const maxW = (arena.clientWidth || 320) - btnSize;
+        const maxH = (arena.clientHeight || 215) - btnSize;
+
+        flyingHeartsData.forEach(h => {
+          const factor = h.caught ? 0.55 : 1;
+          h.x += h.vx * factor;
+          h.y += h.vy * factor;
+
+          if (h.x <= 0) {
+            h.x = 0;
+            h.vx = Math.abs(h.vx);
+          } else if (h.x >= maxW) {
+            h.x = maxW;
+            h.vx = -Math.abs(h.vx);
+          }
+
+          if (h.y <= 0) {
+            h.y = 0;
+            h.vy = Math.abs(h.vy);
+          } else if (h.y >= maxH) {
+            h.y = maxH;
+            h.vy = -Math.abs(h.vy);
+          }
+
+          h.el.style.transform = `translate3d(${h.x}px, ${h.y}px, 0)`;
+        });
+
+        flyingAnimFrame = requestAnimationFrame(animateHearts);
+      }
+
+      flyingAnimFrame = requestAnimationFrame(animateHearts);
+    }
+
+    function revealHeartReward(index, btnEl) {
+      const item = heartRewards[index];
+      const box = document.getElementById('rewardDisplayBox');
+
+      if (flyingHeartsData[index]) {
+        flyingHeartsData[index].caught = true;
+      }
+
+      if (item.isVoucher) {
+        btnEl.textContent = "🎟️";
+        btnEl.classList.add('voucher-opened');
+        box.classList.add('voucher-mode');
+
+        let html = `<p class="reward-reason-text">${item.text}</p>`;
+        if (!voucherRedeemed) {
+          html += `<button type="button" class="redeem-btn" onclick="redeemMassageVoucher()">Riscatta il buono 🔥</button>`;
+        } else {
+          html += `<p class="redeemed-stamp">✅ Riscattato! Fai uno screenshot e mandamelo 😜</p>`;
+        }
+        box.innerHTML = html;
+      } else {
+        btnEl.textContent = "✨";
+        btnEl.classList.add('opened');
+        box.classList.remove('voucher-mode');
+        box.innerHTML = `<p class="reward-reason-text">${item.text}</p>`;
+      }
+    }
+
+    function redeemMassageVoucher() {
+      voucherRedeemed = true;
+      launchConfetti();
+      const box = document.getElementById('rewardDisplayBox');
+      const item = heartRewards[4];
+      box.innerHTML = `
+        <p class="reward-reason-text">${item.text}</p>
+        <p class="redeemed-stamp">✅ Riscattato! Fai uno screenshot e mandamelo 😜</p>
+      `;
+    }
+
+    /* ==========================================
+       6. RIGHT HEART (CATS VIDEO) & SECRET JOKE MODAL
+       ========================================== */
     const catsVideoEl = document.getElementById('catsVideo');
 
     function toggleCatsVideoModal() {
