@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buon Compleanno 💜</title>
 
-  <!-- Google Font Backup -->
+
   <link href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap" rel="stylesheet">
 
   <style>
@@ -696,10 +696,11 @@
 
     /* --- Title Heart Love Declaration Modal --- */
     .declaration-modal-content {
-      max-width: 400px;
-      padding: 32px 24px 28px;
+      max-width: 420px;
+      padding: 30px 22px 26px;
       max-height: 85vh;
       overflow-y: auto;
+      scroll-behavior: smooth;
     }
 
     .glow-divider {
@@ -715,11 +716,12 @@
     }
 
     .love-declaration-text {
-      font-size: clamp(1.75rem, 5.2vw, 2.05rem);
+      font-size: clamp(1.5rem, 4.6vw, 1.8rem);
       font-weight: normal;
-      line-height: 1.5;
+      line-height: 1.48;
       color: #ffffff;
-      min-height: 4.5em;
+      white-space: pre-line;
+      min-height: 6em;
       animation: declarationPopGlow 3s infinite alternate ease-in-out;
     }
 
@@ -903,7 +905,6 @@
       margin-bottom: 10px;
     }
 
-    /* Flight Arena where the 6 hearts bounce around */
     .hearts-flight-arena {
       position: relative;
       width: 100%;
@@ -955,7 +956,6 @@
       box-shadow: 0 0 18px rgba(253, 224, 71, 0.75);
     }
 
-    /* Revealed Reason / Voucher Display Box */
     .reward-display-box {
       min-height: 82px;
       background: rgba(15, 28, 42, 0.88);
@@ -1137,7 +1137,7 @@
 
   <!-- 1. Title Heart Modal: Slow Typewriter Love Declaration -->
   <div id="loveDeclarationModal" class="modal-overlay" onclick="closeLoveDeclarationModal()">
-    <div class="modal-content declaration-modal-content" onclick="event.stopPropagation()">
+    <div class="modal-content declaration-modal-content" id="declarationModalContent" onclick="event.stopPropagation()">
       <span class="modal-close" onclick="closeLoveDeclarationModal()">&times;</span>
       <h2 class="modal-title">Per te, amore mio 💜</h2>
       <div class="glow-divider"></div>
@@ -1163,7 +1163,7 @@
 
       <!-- Step B: Highlighted Error 403 Pop-Up -->
       <div class="error-403-card" id="error403Card">
-        <div class="error-badge">⚠️ ERRORE 403 • ACCESSO NEGATO</div>
+        <div class="error-badge">⚠️ ERRORE 69 • ACCESSO NEGATO</div>
         <p class="error-headline">Contenuto troppo piccante per internet! 🔥</p>
         <p class="error-subtext">Questa foto è solo per i tuoi occhi... ma internet ha troppi occhi! 👀🙈</p>
       </div>
@@ -1216,28 +1216,40 @@
 
     const fullMessage = "Buon compleanno amore mio! Spero che questo giorno ti porti tutta la felicità che meriti!";
 
-    const loveDeclarationMessage = "Dal primo momento in cui sei entrato nella mia vita, hai trasformato ogni giorno ordinario in qualcosa di straordinario. Anche a distanza, sei il mio pensiero più bello, il mio sorriso più vero e il posto in cui mi sento davvero a casa. Grazie per essere esattamente come sei. Ti amo infinitamente! 💜";
+    const loveDeclarationMessage = `I will never forget the day we started chatting, not knowing it would be the beginning of this amazing story, and the best connection i have ever had with another person.
+
+From the very first time we started speaking i kinda had that feeling that we are made for each other. It felt like everything fell into place and like i got a piece that was missing from the puzzle of life 😁
+
+I fell in love with your beautiful soul before we could even be in each other's presence, before we could hug or hold hands, because i got to know you, and it felt like i knew you from a lifetime. You are truly an amazing person, strong, always positive and determined, who went through a lot in life but managed to keep that heart pure and full of joy, and that is something to admire and appreciate 💜
+
+You appeared in my life in a moment that now i would say that it was perfect, after lots of struggles and a constant work on myself to become a better person, capable of not just surviving, but also living. And you were the person to showed me that this is still possible, so i want to thank you and whatever happy coincidence brought you into my life 💜
+
+Meeting you is the best thing that's ever happened to me. It showed me what happiness looks like, and how beautiful it is to share this life with someone that values and appreciates you. It took me half my life to find you and i will use the other half holding on to you, being by your side and doing my best to make you happy 💜
+
+You are always on my mind, whether we're together or apart. My thoughts are filled with your presence and my heart is never far from yours. Can't wait for the moment that we will be together and start living our lives as a team, working together on our future 💜
+
+Ti amo caro, you are my special soul and I'm lucky to have met you 💜`;
 
     // The 6 flying reward hearts (Index 4 is the hidden massage voucher!)
     const heartRewards = [
       {
-        text: "Perché riesci a farmi sorridere anche nei giorni più lunghi, pure a chilometri di distanza. 💜",
+        text: "Because you always manage to make me laugh and smile even in the most stressful days 💜",
         isVoucher: false
       },
       {
-        text: "Per il modo in cui mi guardi e mi fai sentire la persona più speciale del mondo. ✨",
+        text: "Because you bring me a pure joy that i can not describe, only looking at you fills my heart with happiness 💜",
         isVoucher: false
       },
       {
-        text: "Perché con te anche il silenzio è perfetto, e ogni momento insieme diventa il mio preferito. 🥰",
+        text: "Because i feel completely safe with you, i can be myself without worries and i know that you have my back 💜",
         isVoucher: false
       },
       {
-        text: "Per la tua dolcezza, la tua ironia e per come sai sempre capirmi al volo. 💫",
+        text: "Because life with you is both peaceful and exciting. I can't wait to experience, learn and enjoy life being by your side 💜",
         isVoucher: false
       },
       {
-        text: "🎟️ BUONO VIP SBLOCCATO: Vale per un massaggio privato e mooolto intimo... riscattabile esclusivamente dal vivo! 🔥💆‍♂️",
+        text: "🎟️ VOUCHER UNLOCKED: Good for a private and veeeery intimate massage... redeemable exclusively in person! 🔥",
         isVoucher: true
       },
       {
@@ -1561,6 +1573,11 @@
        ========================================== */
     let declarationTimer = null;
     let declarationCompleted = false;
+    let userScrolledDeclaration = false;
+
+    const declarationModalContent = document.getElementById('declarationModalContent');
+    declarationModalContent.addEventListener('wheel', () => { userScrolledDeclaration = true; }, { passive: true });
+    declarationModalContent.addEventListener('touchmove', () => { userScrolledDeclaration = true; }, { passive: true });
 
     function openLoveDeclarationModal() {
       startBackgroundAudio();
@@ -1574,6 +1591,7 @@
       }
 
       clearInterval(declarationTimer);
+      userScrolledDeclaration = false;
       textEl.textContent = '';
       let idx = 0;
 
@@ -1581,11 +1599,14 @@
         if (idx < loveDeclarationMessage.length) {
           textEl.textContent += loveDeclarationMessage.charAt(idx);
           idx++;
+          if (!userScrolledDeclaration) {
+            declarationModalContent.scrollTop = declarationModalContent.scrollHeight;
+          }
         } else {
           clearInterval(declarationTimer);
           declarationCompleted = true;
         }
-      }, 75);
+      }, 65);
     }
 
     function closeLoveDeclarationModal() {
@@ -1642,13 +1663,11 @@
         const arenaH = arena.clientHeight || 215;
 
         flyingHeartsData = Array.from(buttons).map((el, idx) => {
-          // Spread initial positions cleanly across 3 columns x 2 rows
           const col = idx % 3;
           const row = Math.floor(idx / 3);
           const x = Math.min(arenaW - btnSize - 6, Math.max(6, (col + 0.25) * (arenaW / 3)));
           const y = Math.min(arenaH - btnSize - 6, Math.max(6, (row + 0.25) * (arenaH / 2)));
 
-          // Balanced speed: playful to catch on mobile without being frustrating
           const baseSpeed = 1.15 + (idx % 3) * 0.22;
           const angle = (idx * 1.1) + 0.45;
 
